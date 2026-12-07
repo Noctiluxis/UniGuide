@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ReactMarkdown from "react-markdown";
 import "./App.css";
 
 const categories = [
@@ -189,7 +190,9 @@ function App() {
                     <h3>UniGuide's answer</h3>
                   </div>
 
-                  <div className="answer-text">{answer}</div>
+                  <div className="answer-text">
+                    <ReactMarkdown>{answer}</ReactMarkdown>
+                  </div>
                 </div>
               )}
               {sources.length > 0 && (
@@ -208,6 +211,14 @@ function App() {
             <h4>{source.document_title}</h4>
               <p>
                 Published September 2025 · Page {source.page_number}
+                <a
+                  className="source-document-link"
+                  href={`http://localhost:8000/documents/Senate-Regulation-4-2025.pdf#page=${source.page_number}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View original document →
+                </a>
               </p>
           </div>
         </div>

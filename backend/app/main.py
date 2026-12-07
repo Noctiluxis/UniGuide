@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -27,6 +28,13 @@ app.add_middleware(
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CHUNKS_PATH = BASE_DIR / "data" / "chunks.json"
+DOCUMENTS_DIR = BASE_DIR / "documents"
+
+app.mount(
+    "/documents",
+    StaticFiles(directory=DOCUMENTS_DIR),
+    name="documents",
+)
 
 # Load the document chunks when the application starts.
 try:

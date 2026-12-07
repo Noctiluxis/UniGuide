@@ -471,8 +471,34 @@ a:focus-visible {
   color: #35475a;
   font-size: 14px;
   line-height: 1.8;
-  white-space: pre-wrap;
 }
+
+.answer-text p {
+  margin-bottom: 12px;
+}
+
+.answer-text ul,
+.answer-text ol {
+  margin: 10px 0 14px 22px;
+}
+
+.answer-text li {
+  margin-bottom: 6px;
+}
+
+.answer-text strong {
+  color: #173653;
+  font-weight: 750;
+}
+
+.answer-text h1,
+.answer-text h2,
+.answer-text h3 {
+  margin: 18px 0 10px;
+  color: #173653;
+  font-size: 15px;
+}
+
 .sources-section {
   margin-top: 22px;
 }
@@ -525,4 +551,25 @@ a:focus-visible {
   color: #455468;
   font-size: 13px;
   line-height: 1.7;
+}
+
+.source-document-link {
+  display: inline-block;
+  margin-top: 8px;
+  margin-left: 8px;
+  color: #176b68;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.source-document-link:hover {
+  color: #124e4c;
+  text-decoration: underline;
+}
+
+.source-document-link:focus-visible {
+  outline: 2px solid #176b68;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
