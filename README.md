@@ -86,7 +86,7 @@ The document is identified by its publication date in the application. Users sho
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Noctiluxis/UniGuide.git
 cd UniGuide
 ```
 
@@ -119,6 +119,7 @@ GEMINI_API_KEY=your_api_key_here
 ```
 
 Never commit your API key or `.env` file to GitHub.
+Make sure to keep your own API keys safe and private!
 
 ### 4. Start the backend
 
@@ -136,6 +137,7 @@ Interactive API documentation:
 
 `http://localhost:8000/docs`
 
+
 ### 5. Start the frontend
 
 Open another terminal:
@@ -143,3 +145,42 @@ Open another terminal:
 ```bash
 cd frontend
 npm install
+npm run dev
+```
+
+If `npm` commands do not work in Windows PowerShell, try using `npm.cmd` instead:
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
+
+Open the local URL displayed by Vite, normally:
+
+`http://localhost:5173`
+
+## Limitations and Future Improvements
+
+- UniGuide can only answer questions based on the university documents currently available to it.
+- Retrieval accuracy depends on the relevance and quality of the source documents.
+- The application does not replace official university guidance.
+- Gemini API availability and usage limits may affect response generation.
+- Future improvements could include support for additional university documents, direct PDF page links, improved retrieval accuracy and document version management.
+
+## AI Tools and Third-Party Resources
+
+AI tools were used during development for brainstorming, programming assistance, explanations and debugging. Generated suggestions were reviewed and tested during implementation.
+
+- **ChatGPT:** Development guidance, coding assistance, debugging and documentation support.
+- **Google Gemini API:** Document embedding generation and AI-powered answer generation.
+- **Third-party libraries:** React, Vite, FastAPI, Uvicorn, PyMuPDF, NumPy and other dependencies listed in `requirements.txt`.
+
+## Demonstration
+
+**Brunel Genesis Hackathon 2026**
+
+Demonstration video: [Add your video link here]
+
+## Disclaimer
+
+UniGuide is an independently developed student prototype for educational purposes. It is not an official Brunel University London service. Users should consult official university publications or authorised university staff for definitive guidance.
