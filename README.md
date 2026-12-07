@@ -377,7 +377,7 @@ Additional dependencies are listed in `requirements.txt` and `frontend/package.j
 
 Demonstration video:
 
-[Add your demonstration video link here]
+https://youtu.be/r0N5H715u4o
 
 The demonstration covers:
 
