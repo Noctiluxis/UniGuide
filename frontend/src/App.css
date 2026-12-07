@@ -447,13 +447,29 @@ a:focus-visible {
 .answer-title {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 15px;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.answer-title h3 {
-  color: #173653;
-  font-size: 16px;
+.answer-title > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.copy-button {
+  padding: 8px 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.copy-button:hover {
+  background: #f1f5f9;
 }
 
 .answer-check {

@@ -30,9 +30,10 @@ const categories = [
 ];
 
 const suggestions = [
-  "How do coursework extensions work?",
-  "What happens if I miss an assessment?",
-  "What are the examination regulations?",
+  "Can I submit coursework after the deadline?",
+  "How do exceptional circumstances work?",
+  "What happens if I miss an examination?",
+  "When should I submit an exceptional circumstances case?",
 ];
 
 function App() {
@@ -70,13 +71,36 @@ function App() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.detail || "Something went wrong.");
+        if (response.status === 503) {
+          throw new Error(
+            "UniGuide's document service is currently unavailable. Please try again shortly.",
+          );
+        }
+
+        if (response.status >= 500) {
+          throw new Error(
+            "Something went wrong while generating your answer. Please try again.",
+          );
+        }
+
+        throw new Error(
+          data.detail ||
+            "Your question could not be processed. Please try again.",
+        );
       }
 
       setAnswer(data.answer);
       setSources(data.sources || []);
     } catch (err) {
-      setError(err.message || "Unable to connect to UniGuide.");
+      if (err instanceof TypeError) {
+        setError(
+          "Unable to connect to UniGuide. Please check that the backend server is running.",
+        );
+      } else {
+        setError(
+          err.message || "An unexpected error occurred. Please try again.",
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -85,6 +109,15 @@ function App() {
   function selectQuestion(selectedQuestion) {
     setQuestion(selectedQuestion);
     setSubmittedQuestion("");
+  }
+
+  async function copyAnswer() {
+    try {
+      await navigator.clipboard.writeText(answer);
+      alert("Answer copied to clipboard!");
+    } catch {
+      setError("Unable to copy the answer. Please try again.");
+    }
   }
 
   return (
@@ -186,8 +219,18 @@ function App() {
               {answer && (
                 <div className="answer-content">
                   <div className="answer-title">
-                    <span className="answer-check">✓</span>
-                    <h3>UniGuide's answer</h3>
+                    <div>
+                      <span className="answer-check">✓</span>
+                      <h3>UniGuide's answer</h3>
+                    </div>
+
+                    <button
+                      className="copy-button"
+                      onClick={copyAnswer}
+                      type="button"
+                    >
+                      Copy answer
+                    </button>
                   </div>
 
                   <div className="answer-text">
@@ -196,38 +239,38 @@ function App() {
                 </div>
               )}
               {sources.length > 0 && (
-  <div className="sources-section">
-    <h3>Supporting sources</h3>
+                <div className="sources-section">
+                  <h3>Supporting sources</h3>
 
-    {sources.map((source) => (
-      <article
-        className="source-card"
-        key={`${source.document_title}-${source.page_number}`}
-      >
-        <div className="source-card-heading">
-          <span className="source-file-icon">PDF</span>
+                  {sources.map((source) => (
+                    <article
+                      className="source-card"
+                      key={`${source.document_title}-${source.page_number}`}
+                    >
+                      <div className="source-card-heading">
+                        <span className="source-file-icon">PDF</span>
 
-          <div>
-            <h4>{source.document_title}</h4>
-              <p>
-                Published September 2025 · Page {source.page_number}
-                <a
-                  className="source-document-link"
-                  href={`http://localhost:8000/documents/Senate-Regulation-4-2025.pdf#page=${source.page_number}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View original document →
-                </a>
-              </p>
-          </div>
-        </div>
+                        <div>
+                          <h4>{source.document_title}</h4>
+                          <p>
+                            Published September 2025 · Page {source.page_number}
+                            <a
+                              className="source-document-link"
+                              href={`http://localhost:8000/documents/Senate-Regulation-4-2025.pdf#page=${source.page_number}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              View original document →
+                            </a>
+                          </p>
+                        </div>
+                      </div>
 
-        <p className="source-excerpt">{source.excerpt}</p>
-      </article>
-    ))}
-  </div>
-)}
+                      <p className="source-excerpt">{source.excerpt}</p>
+                    </article>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </section>
